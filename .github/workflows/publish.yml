@@ -7,24 +7,21 @@ on:
 
 permissions:
   contents: read
-  id-token: write
+  packages: write
 
 jobs:
   publish:
-    name: Publish
+    name: Publish to GitHub Packages
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
-
-      # Trusted publishing (OIDC) needs npm >= 11.5.1; no NPM_TOKEN is used.
-      - name: Update npm
-        run: npm install -g npm@latest
+          registry-url: https://npm.pkg.github.com
+          scope: '@ramot-systems-inc'
 
       - name: Install
         run: npm ci
@@ -32,12 +29,14 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Publish to npm (skip if version already on registry)
+      - name: Publish (skip if version already on registry)
         run: |
           name=$(node -p "require('./package.json').name")
           version=$(node -p "require('./package.json').version")
           if npm view "$name@$version" version >/dev/null 2>&1; then
             echo "$name@$version already published, skipping"
           else
-            npm publish --provenance --access public
+            npm publish
           fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

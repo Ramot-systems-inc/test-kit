@@ -1,11 +1,11 @@
 {
-    "name": "@system-b90/test-kit",
+    "name": "@ramot-systems-inc/test-kit",
     "version": "0.2.1",
     "description": "Shared Playwright/Vitest test scaffolding (config defaults, Hive SSO login, fixture base, throwaway Mattermost) for System-B90 apps",
     "license": "UNLICENSED",
     "repository": {
         "type": "git",
-        "url": "https://github.com/System-B90/test-kit.git"
+        "url": "git+https://github.com/Ramot-systems-inc/test-kit.git"
     },
     "publishConfig": {
         "registry": "https://npm.pkg.github.com"
