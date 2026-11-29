@@ -1,9 +1,9 @@
-# @system-b90/test-kit
+# @ramot-systems-inc/test-kit
 
 Shared Playwright/Vitest test scaffolding for System-B90 apps (bluz, madash, peek-a-boo),
 factored out of three near-identical copies of `tests/playwright.config.ts`,
 `tests/vitest.config.ts`, `tests/auth.setup.ts` and `tests/fixtures.ts`
-(System-B90/Bluz#226, row 2 — row 1 shipped as `@system-b90/devops-py`, row 3 was dropped).
+(System-B90/Bluz#226, row 2 — row 1 shipped as `@ramot-systems-inc/devops-py`, row 3 was dropped).
 
 `@playwright/test` and `vitest` are peer dependencies — install whichever your repo
 already uses.
@@ -11,13 +11,13 @@ already uses.
 ## Install
 
 ```powershell
-"@system-b90:registry=https://npm.pkg.github.com" | Out-File -Append $HOME\.npmrc
+"@ramot-systems-inc:registry=https://npm.pkg.github.com" | Out-File -Append $HOME\.npmrc
 "//npm.pkg.github.com/:_authToken=$env:GITHUB_TOKEN" | Out-File -Append $HOME\.npmrc
 
-npm install @system-b90/test-kit
+npm install @ramot-systems-inc/test-kit
 ```
 
-## `@system-b90/test-kit/playwright`
+## `@ramot-systems-inc/test-kit/playwright`
 
 `definePlaywrightConfig(options?)` merges your `options` over the shared defaults
 (`testDir`, `testMatch`, `testIgnore`, `forbidOnly`/`retries`/`reporter` keyed on `CI`,
@@ -63,7 +63,7 @@ export default defineConfig({
 
 ```ts
 import { devices } from "@playwright/test";
-import { definePlaywrightConfig } from "@system-b90/test-kit/playwright";
+import { definePlaywrightConfig } from "@ramot-systems-inc/test-kit/playwright";
 
 export default definePlaywrightConfig({
     timeout: 15_000,
@@ -79,7 +79,7 @@ export default definePlaywrightConfig({
 });
 ```
 
-## `@system-b90/test-kit/vitest`
+## `@ramot-systems-inc/test-kit/vitest`
 
 `defineSharedVitestConfig(options?)` merges `resolve: { tsconfigPaths: true }`, a
 `"node"` environment, and the shared `exclude` (`configDefaults.exclude` plus
@@ -109,7 +109,7 @@ export default defineConfig({
 
 ```ts
 import path from "path";
-import { defineSharedVitestConfig } from "@system-b90/test-kit/vitest";
+import { defineSharedVitestConfig } from "@ramot-systems-inc/test-kit/vitest";
 
 export default defineSharedVitestConfig({
     include: ["tests/backend/**/*.test.ts"],
@@ -118,7 +118,7 @@ export default defineSharedVitestConfig({
 });
 ```
 
-## `@system-b90/test-kit/auth`
+## `@ramot-systems-inc/test-kit/auth`
 
 - `hiveLogin(page, { baseURL, username, password, successSelector? })` — the shared
   Hive SSO form-login core (seed CSRF, start OAuth via the API, fill credentials,
@@ -140,7 +140,7 @@ setup("authenticate via Hive SSO", async ({ browser }) => {
 
 ```ts
 import { test as setup } from "@playwright/test";
-import { authenticateViaHive } from "@system-b90/test-kit/auth";
+import { authenticateViaHive } from "@ramot-systems-inc/test-kit/auth";
 
 setup("authenticate via Hive SSO", async ({ browser }) => {
     await authenticateViaHive(browser, {
@@ -152,7 +152,7 @@ setup("authenticate via Hive SSO", async ({ browser }) => {
 });
 ```
 
-## `@system-b90/test-kit/fixtures`
+## `@ramot-systems-inc/test-kit/fixtures`
 
 The common first ~9 lines shared by bluz's and madash's `tests/fixtures.ts`: a `test`
 extension that reuses one browser context/page across the run when `TEST_VISUAL=1`
@@ -176,7 +176,7 @@ export const expect = baseExpect;
 **After:**
 
 ```ts
-import { test as sharedTest, expect } from "@system-b90/test-kit/fixtures";
+import { test as sharedTest, expect } from "@ramot-systems-inc/test-kit/fixtures";
 
 export const test = sharedTest.extend({
     // repo-specific fixtures (serverStateIsolation, etc.)
@@ -184,7 +184,7 @@ export const test = sharedTest.extend({
 export { expect };
 ```
 
-## `@system-b90/test-kit/mattermost`
+## `@ramot-systems-inc/test-kit/mattermost`
 
 A throwaway Mattermost (+ Postgres) for integration tests, so apps that post to
 Mattermost (peek-a-boo now, bluz later) test against the real API instead of a
@@ -212,7 +212,7 @@ Vitest `globalSetup`:
 
 ```ts
 import type { TestProject } from "vitest/node";
-import { type MattermostFixture, setupMattermost } from "@system-b90/test-kit/mattermost";
+import { type MattermostFixture, setupMattermost } from "@ramot-systems-inc/test-kit/mattermost";
 
 declare module "vitest" {
     export interface ProvidedContext { mattermost: MattermostFixture }

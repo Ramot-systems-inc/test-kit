@@ -13,7 +13,7 @@
 #   needs to mint a bot token the app under test can post with;
 # - every knob has a default, so `docker compose up` works with no .env file.
 #
-# Started by `startMattermost()` in @system-b90/test-kit/mattermost.
+# Started by `startMattermost()` in @ramot-systems-inc/test-kit/mattermost.
 services:
     postgres:
         image: postgres:${POSTGRES_IMAGE_TAG:-18-alpine}
