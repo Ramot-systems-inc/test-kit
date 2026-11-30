@@ -2,7 +2,7 @@ import { defineConfig, type PlaywrightTestConfig } from "@playwright/test";
 
 /**
  * Shared Playwright defaults, factored out of bluz/madash/peek-a-boo's
- * near-identical `tests/playwright.config.ts` files (System-B90/Bluz#226).
+ * near-identical `tests/playwright.config.ts` files (Ramot-systems-inc/Bluz#226).
  *
  * Every field here can be overridden by the caller's `options` — this module
  * only supplies sane defaults, it never forces a value on a consumer.

@@ -2,7 +2,7 @@ import { test as baseTest, expect as baseExpect, type BrowserContext, type Page 
 
 /**
  * Shared fixture base, factored out of the first ~9 lines common to bluz's
- * and madash's `tests/fixtures.ts` (System-B90/Bluz#226): a `test` extension
+ * and madash's `tests/fixtures.ts` (Ramot-systems-inc/Bluz#226): a `test` extension
  * that reuses a single browser context/page across the whole run when
  * `TEST_VISUAL=1`, and a plain re-export of `expect`.
  *

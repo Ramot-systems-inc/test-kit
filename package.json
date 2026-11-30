@@ -1,7 +1,7 @@
 {
     "name": "@ramot-systems-inc/test-kit",
-    "version": "0.2.1",
-    "description": "Shared Playwright/Vitest test scaffolding (config defaults, Hive SSO login, fixture base, throwaway Mattermost) for System-B90 apps",
+    "version": "0.2.2",
+    "description": "Shared Playwright/Vitest test scaffolding (config defaults, Hive SSO login, fixture base, throwaway Mattermost) for Ramot Systems apps",
     "license": "UNLICENSED",
     "repository": {
         "type": "git",
