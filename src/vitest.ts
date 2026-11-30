@@ -2,7 +2,7 @@ import { configDefaults, defineConfig, type UserConfig } from "vitest/config";
 
 /**
  * Shared Vitest exclusions, factored out of bluz/madash/peek-a-boo's
- * near-identical `tests/vitest.config.ts` files (System-B90/Bluz#226).
+ * near-identical `tests/vitest.config.ts` files (Ramot-systems-inc/Bluz#226).
  */
 export const VITEST_SHARED_EXCLUDE: Array<string> = [
     ...configDefaults.exclude,

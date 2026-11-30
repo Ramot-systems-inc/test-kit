@@ -1,9 +1,9 @@
 # @ramot-systems-inc/test-kit
 
-Shared Playwright/Vitest test scaffolding for System-B90 apps (bluz, madash, peek-a-boo),
+Shared Playwright/Vitest test scaffolding for Ramot Systems apps (bluz, madash, peek-a-boo),
 factored out of three near-identical copies of `tests/playwright.config.ts`,
 `tests/vitest.config.ts`, `tests/auth.setup.ts` and `tests/fixtures.ts`
-(System-B90/Bluz#226, row 2 — row 1 shipped as `@ramot-systems-inc/devops-py`, row 3 was dropped).
+(Ramot-systems-inc/Bluz#226, row 2 — row 1 shipped as `@ramot-systems-inc/devops-py`, row 3 was dropped).
 
 `@playwright/test` and `vitest` are peer dependencies — install whichever your repo
 already uses.
